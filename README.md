@@ -11,7 +11,7 @@ The clean sample contains **8,734** orders and has an inclusive on-time rate of 
 
 ## Repository run order
 
-Run from the repository root with Python 3.9+:
+Run all commands from the repository root with Python 3.9 or newer:
 
 ```bash
 python3 -m pip install -r requirements.txt
@@ -21,29 +21,10 @@ python3 code/part_b.py
 python3 code/part_c.py
 ```
 
-## Pinned cleaning decisions
+## Part D completion
 
-- Remove exact duplicate rows, retaining the first.
-- Standardise cluster aliases and category labels.
-- Replace delivery times above 90 minutes and distances above 10 km with the respective valid-value medians.
-- Drop blank delivery times rather than inventing the outcome.
-- Define on-time as `delivery_min <= 10`; retain strict under-10 as a separate guardrail.
-
-## Repository contents
-
-- `data/orders_raw.csv`: deterministic synthetic raw order data.
-- `generate_data.py`, `helpers.py`: dataset generation and shared helpers.
-- `code/`: Part A, B and C analysis scripts.
-- `outputs/`: computed result files and bottleneck tables.
-- `docs/`: KPI tree, data dictionary, findings, chart specification and executive memo.
-- `agent/`: assistant specification, grounding pack and Part D run/verification records.
-
-## Part D completion required before submission
-
-The baseline and guided assistant runs must be genuinely performed in separate fresh chats. Preserve exact prompts and replies in `agent/baseline_run.md` and `agent/run_1.md`, then complete `agent/verification_log.md`. Do not present placeholders as completed runs.
+The baseline and guided run files are templates. Before submission, perform both runs in separate fresh free-tier chats, replace the placeholders with exact verbatim outputs, and verify the guided claims in `agent/verification_log.md`. Do not represent generated examples as authentic run evidence.
 
 ## Limitations
 
-The model is observational; estimated minutes saved are not causal guarantees. The selected-cell significance test is subject to post-selection bias. Pilot interventions with operational guardrails before scaling.
-
-AI assistance was used to draft and debug parts of the code and documentation. The student is responsible for understanding, running and validating the work.
+The dataset is synthetic. The selected-cell significance test is subject to post-selection bias. Regression coefficients and minutes-saved estimates are observational and do not prove an intervention will cause the stated savings. A randomised operational pilot with guardrails is required before scaling any fix.
